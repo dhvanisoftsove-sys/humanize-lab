@@ -1,0 +1,21 @@
+After Indian mobile data service provider Airtel announced plans to introduce data charges for VoIP usage, it received a rash of criticism from customers and open web advocates alike.
+
+With 192.22 million users (as of August 2013), Airtel is India's largest mobile telephony provider and Asia-Pacific's second largest mobile operator. Although plans are now on hold due to regulatory restrictions, advocates worry that the company may yet find a way impose the fee increase.
+
+On December 26, company proposed to raise costs for mobile phone users who rely on services like WhatsApp, Skype, and Viber to communicate with their contacts, requiring them to pay Rs.0.04/10KB (0.063 USD, based on current conversion rate) for 3G and Rs. 0.10/10KB (0.158 USD) for 2G service where a local or national call will cost one third of this amount or less.
+
+The charges would also threaten the principle of net neutrality , under which networks are designed to ensure that Internet and online service providers, along with the government, treat all data on the Internet equally. In other words, irrespective of the kind of data usage, network, user, platform, type of device, or mode of communication, all data will be carried through the network using the same system and under the same cost scheme.
+
+The #BoycottAirtel hash tag gained traction on social media, and advocates have launched a website, Netneutrality.in , to educate people about net neutrality, circulate news about the issue, and support online campaign efforts with sample tweets and WhatsApp posts for sharing among followers and friends.
+
+The new plan to charge Rs. 75 for 75 MB of data usage over VoIP calls was heavily criticized on social media:
+
+Messages against Airtel on Twitter and Facebook included hashtags such as #BoycottAirtel and #NetNeutrality .
+
+In an op-ed, Indian online news portal Niti Central's CEO Shashi Shekhar said the move could put Indian Prime Minister Narendra Modi's “Digital India” initiative in jeopardy.
+
+Airtel has not released any further response on the issue of net neutrality since their initial announcement, which read as follows:
+
+Reacting to the public outcry against Airtel, India's Union Minister of Communications Ravi Shankar Prasad pledged to look into matter . According to news portal First Post , telecom operators voiced opposition to “over-the-top” VoIP services like WhatsApp, Skype, and Viber for some time, but the Telecom Regulatory Authority of India (TRAI) has thus far stood in the way of a price increase.
+
+Airtel has pushed for a policy level change to legitimize exceptional data charges and many other over-the-top services. But these were declined by TRAI who contended that Airtel's plans were “illegal and violation of net neutrality,” forcing Airtel to drop the plan — for now.

@@ -1,0 +1,32 @@
+Anonymous Ukrainian hackers have leaked a cache of documents revealing the interactions between separatists in eastern Ukrainian and a Russian far-right political party. Among the seemingly endless bureaucratic documents, a few hidden gems reveal plans for a fuel delivery network between Russia and the self-proclaimed Donetsk People's Republic (DNR), as well as an elaborate political campaign.
+
+On September 23, a group of Ukrainian hackers claimed to have stolen a large cache of files (nearly 2.4-gigabytes-worth) from the servers of the far-right Liberal Democratic Party of Russia (LDPR), headed by the notorious Vladimir Zhirinovsky. On September 26, someone leaked 11 files from the cache on the ex.ua torrent tracker. The data spread from there.
+
+Neither the DNR nor LDPR has commented on the information leak, but even a cursory glance at the documents suggests that they're genuine. Unsurprisingly, most of the leaked files are incredibly mundane: scans of officials’ passports, receipts, records of TV ad purchases—but there are at least 19 files that concern the Donetsk rebels directly. These documents offer fascinating insights into the relationship between the Russian Far Right and the separatists now active in eastern Ukraine.
+
+Here are just a few items RuNet Echo has turned up, while investigating the data leak. (A note to readers: no, that last item isn't a joke.)
+
+- A scanned image of the passport of Denis Pushilin, the ex-chairman of the DNR.
+- The budget for an information campaign to be conducted in Donetsk.
+- A memo from the DNR detailing a request to deliver fuel along a hidden route under the Russia-Ukraine border.
+- A plan to get a Tolstoyan fable elected to a seat in the Ukrainian parliament.
+
+Ukrainian media outlets say Pushilin’s scanned passport is a smoking gun—proof that Russia is working with the separatists. The image, however, is only circumstantial evidence. A scanned passport photo doesn't necessarily prove anything, though a reverse Google image search reveals that the image taken from the LDPR servers did not appear online until two days ago.
+
+The memo about a top-secret fuel delivery to the rebels, on the other hand, suggests the collaboration between Moscow and Donetsk is on a larger scale than either side lets on.
+
+According to the leaked memo , Russia and the DNR agreed to prices and transit routes for diesel fuel deliveries as early as August 20. A report dated September 4 indicates that the transaction was completed “at the highest levels” in Moscow. The memo isn't addressed to anyone in LDPR, however, so it's impossible to say to what degree the party was actually involved in Russia's fuel negotiations with the Donetsk separatists.
+
+The leaked data also includes a proposed plan (which apparently never got off the ground) to create a viral political campaign to be juxtaposed against the wildly popular campaign of Darth Vader for mayor in Kyiv and Odessa. In the proposed “Political Project Buratino,” someone (likely an LDPR official) explains a plan to create a viral campaign for Buratino , a beloved character from a fairy tale by Aleksey Tolstoy loosely based on the Italian novel The Adventures of Pinocchio .
+
+According to the plan , one of the most effective ways to generate interest—and potentially curry political favor—is through humor (as the Darth Vader campaigns demonstrated). The Buratino campaign was supposed to appeal to the “against-all” electorate, offering them a comical, fictional candidate to support in protest against the real contenders. This scheme gave rise to Buratino .
+
+The political technologists responsible for this Pinocchio-inspired plot hoped to field a puppet candidate by exploiting a loophole in Ukrainian election law.
+
+Looking at these documents, how certain can we be that they honestly belong to LDPR? There are at least three reasons this data leak is legitimate.
+
+The first and most convincing reason is that most of the leaked information directly relates to LDPR or its officials. If someone falsified these documents, it was nothing short of a Herculean effort, as many of these items date back years. In fact, some of the information found in the leak contains bank-transaction records and internal memos that were never available to the public.
+
+Second, it is already public knowledge that LDPR provides material support to the separatists. On May 6 , LDPR leader Vladimir Zhirinovsky sent a “Tiger” jeep to separatists in Luhansk, and on July 11 Denis Pushilin met publicly with Zhirinovsky in Moscow.
+
+Finally, there are no bombshell documents in this collection. There are a few scans that lead us to believe LDPR and the separatists are closer than many once thought, but a conscious effort to incriminate either the DNR or LDPR would likely have called for uncovering, or fabricating if necessary, something quite incendiary. Instead, we're treated to reams of bureaucratic paperwork and a smattering of political campaign strategy. It's hard to believe that someone went to the effort to falsify 2.4 gigabytes of LDPR archival records.

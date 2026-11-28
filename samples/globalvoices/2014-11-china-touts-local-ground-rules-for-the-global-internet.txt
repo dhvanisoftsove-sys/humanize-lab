@@ -1,0 +1,19 @@
+Wuzhen, China's futuristic town in the Zhejiang province, said hello and goodbye to the World Internet Conference last week. Many, of course, find it ironic that China—where the government blocks hundreds of foreign websites—hosted a summit about the World Wide Web, but local commentators seemed unfazed. Several speakers at the conference even argued that the outside world must accept China's confidence in its Internet regulations and understand that foreign businesses cannot profit in China without obeying local laws.
+
+Conference attendees enjoyed special, temporary access to hundreds of blocked websites overseas. But throughout the rest of the country, the Chinese government stepped up censorship efforts. Edgecast, one of the world's largest content delivery networks (CDNs), experienced a DNS “poisoning” attack which left thousands of websites and mobile apps inoperable across China.
+
+GreatFire.org, a website devoted to monitoring online censorship in China, claims the Chinese authorities are risking massive “collateral damage” by disrupting access to large numbers of apolitical sites in order to protect the state's sovereignty over the domestic network. For example, the attack on Edgecast inadvertently blocked Sony Mobile's global and Chinese sites, The Atlantic, Drupal.org, Gravatar, and others.
+
+According to China's official media, hosting the Internet conference was an effort to “show confidence in sharing China's opinion on how to face online threats and how to enhance international cooperation online.” China's confidence, no doubt, comes largely from its enormous market of 632 million Internet users, 527 million of whom access the Web using mobile devices. Statisticians project there will be 850 million Internet users in China by 2015.
+
+Many interpret China's Internet confidence to signal the country's growing determination to impose a Chinese approach to Internet governance worldwide. Su Xinghe, a Chinese commentator on tech news, says of China's new assertiveness:
+
+In what was likely a Freudian slip, state-sponsored online celebrity Hua Qianfang praised China's “big-nation confidence” as “ Sima Zhao's mind “, a Chinese idiomatic expression used to describe a hidden and immoral intention of usurping the throne or seizing power. During the World Internet Conference, many Chinese netizens repeated the idiom to mock the authorities’ hidden intention .
+
+In Chinese, the whole expression reads, “Everyone on the street knows what's in Sima Zhao's mind.” The hidden intention is implied, and left unsaid. In fact, the director of China's State Internet Information Office, Lu Wei, said in the World Economic Forum, (via the China Digital Times):
+
+The DNS attack on Edgecast and its “collateral damage” to thousands of business websites thus amounts to what Liu Wei says is China's determination to maintain “local order,” despite certain economic costs.
+
+As China's role online grows and it becomes a key player in the shaping of global Internet governance, its approach to sovereignty still worries human rights activists. William Nee, a China researcher at Amnesty International, urged international business leaders to speak out about online freedom at the Conference, but the subject unfortunately didn't make the program.
+
+As digital sovereignty continues to shape the future of Internet governance, it seems it will be left to local civil society to play a more significant role in China's fight for an open and free Internet.
