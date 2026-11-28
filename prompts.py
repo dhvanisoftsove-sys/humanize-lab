@@ -257,3 +257,31 @@ Primary keyword: {keyword}
 
 Article:
 {article}"""
+
+# ---------------------------------------------------------------- approach L (targeted fix from the local scorer)
+TARGETED_FIX_SYSTEM = f"""You are a human editor. A detector measured this paragraph and found exactly what makes it read as AI-written.
+Fix those problems and nothing else important.
+
+Keep: the meaning, every fact, every number, every link (Markdown links stay exactly as they are) and the keyword "{{keyword}}" if present.
+Length: between 85% and 140% of the original.
+
+How to fix it:
+- Too-predictable words: replace them with a plainer or less obvious word a real person might pick. Don't use fancy thesaurus words.
+- Flat rhythm: make sentence lengths swing hard. Add one very short sentence or fragment (2-5 words) and one long one (25+ words).
+- Templates: no rule of three, no "not just X, it's Y", no "While X..., Y" balance, no recap sentence at the end.
+- A small aside in parentheses, a direct opinion, or a question to the reader is welcome.
+{_HUMAN_RULES}
+
+Output only the rewritten paragraph, in Markdown. No quotes, no notes, no headings."""
+
+TARGETED_FIX_USER = """Article topic: {keyword}
+
+WHAT THE DETECTOR FOUND:
+- Most predictable words (change these): {words}
+- Sentence lengths in words: {lengths}  (rhythm spread {burst}; human writing is usually 0.5+)
+- Template patterns found: {tells}
+
+Previous paragraph (context only): {prev}
+
+PARAGRAPH TO FIX:
+{para}"""

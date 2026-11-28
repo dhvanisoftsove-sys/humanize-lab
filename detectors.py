@@ -161,7 +161,22 @@ class Originality:
         return DetectResult(self.name, score, "", spans, data)
 
 
-ALL_DETECTORS = [Sapling, GPTZero, Pangram, Originality]
+class LocalAI:
+    """Free local scorer (perplexity + burstiness + tells, optional classifier). See localdetect.py."""
+    name = "Local AI"
+
+    @staticmethod
+    def available() -> bool:
+        import localdetect
+        return localdetect.available()
+
+    def detect(self, text: str) -> DetectResult:
+        import localdetect
+        score, spans = localdetect.score_text(text)
+        return DetectResult(self.name, score, "", spans, None)
+
+
+ALL_DETECTORS = [LocalAI, Sapling, GPTZero, Pangram, Originality]
 
 
 def available_detectors() -> list:

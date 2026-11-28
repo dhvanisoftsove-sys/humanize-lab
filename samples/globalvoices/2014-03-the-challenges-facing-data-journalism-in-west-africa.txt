@@ -1,0 +1,29 @@
+The launch of news website FiveThirtyEight , which aims to popularise the concept of data journalism, has been an important source of interest and excitement in the world of American media. Creator Nate Silver is an American statistician who rose to fame during the 2008 elections thanks to his accurate predictions of the presidential vote in 49 out of 50 states and the Senate vote in 35 of the races.
+
+Explaining that data journalism is much more than election predictions, Silver wrote on the website :
+
+In Europe, many initiatives of this type have already been established, such as OWNI in France and The Guardian's Data Blog in the United Kingdom.
+
+Data journalism is no longer the novelty it was a few years ago for the majority of media around the world.
+
+Including in emerging countries, the value of data journalism is widely recognised. However, a model of practice is yet to be established. Bertrand Pecquerie, CEO of the Global Editors Network, thinks that legal barriers are still playing an important role in the access to open data in most emerging countries :
+
+On the African continent, data journalism is experiencing a surge, but faces issues such as access to and reliability of existing data. Cheikh Fall, the founder of Sunu2012 [fr] in Senegal, and Nicolas Kayser-Bril , the co-creator of Journalism++ and leader of a data journalism training workshop in Dakar, have discussed the needs regarding reliable data there [fr]:
+
+Nicolas Kayser-Bril discusses his vision for data journalism in the following French-language video. He explains that the goal of the data journalism projects in Africa is to develop innovative platforms that fills a concrete need for development:
+
+Internet Sans Frontières (Internet Without Borders) was also involved in organising the same training workshop in Dakar with workshop co-creator Kayser-Bril. The group leaders, Julie Owono and Archippe Yepmou, talk about the workshop in the following video, explaining that it is more of an exchange of know-how rather than a top-down training session:
+
+https://www.youtube.com/watch?v=_MFFfCbuyGI&feature=youtu.be
+
+In Cameroon, Dorothée Danedjo Fouba noted that the country is a reference model for Africa in terms of online journalism, but she highlighted that it still lacks regulation [fr]:
+
+But important initiatives are currently being set up in Cameroon. Gaétan IZANE, an engineer based in Douala highlighted a new project on Twitter :
+
+The presentation shown above  was presented at a workshop on media journalism [fr] supported  by the Goethe Institute in Cameroon .  The graph highlighted the projection of the senatorial elections by region and by  political party.
+
+Another initiative, Feowl , has provided existing data to highlight the problems of power cuts in Douala, the largest city in Cameroon. Infographics were created using the collected data to heighten awareness of the issue:
+
+The Feowl project wasn't able to continue due to lack of funds, underlining yet again the difficulties involved in establishing data journalism projects in West Africa.
+
+In Ivory Coast, blogger Yoroba believed that this field will be the future of journalism :

@@ -9,6 +9,7 @@ import statistics
 import zlib
 from random import Random
 
+import config
 from article import Block, join_blocks, split_markdown
 
 TWEAKS = {
@@ -20,8 +21,11 @@ TWEAKS = {
     "sentences": "Reshape sentence lengths (split long ones, merge flat ones)",
     "contractions": "Use contractions (do not → don't, it is → it's)",
     "paragraphs": "Vary paragraph sizes (split long paragraphs, pull out short punchy lines)",
+    "patterns": "Break classifier templates (rule of three, \"not just X, it's Y\", \"While X…\" hedging)",
+    "recaps": "Delete recap closers (\"Overall…\", \"In short…\" as a paragraph's last line)",
 }
-ORDER = ["fillers", "transitions", "words", "punctuation", "sentences", "contractions", "paragraphs", "lists"]
+ORDER = ["fillers", "transitions", "words", "punctuation", "patterns", "recaps", "sentences", "contractions",
+         "paragraphs", "lists"]
 
 # ---------------------------------------------------------------- helpers
 _LINK_RE = re.compile(r"\[[^\]]+\]\([^)]+\)|`[^`]+`|https?://\S+")
@@ -226,11 +230,12 @@ def sentences(text: str) -> str:
                 out += [left.rstrip(",") + ".", conj.capitalize() + " " + right]
                 continue
         out.append(s)
-    if len(out) < 3 or _cv([len(x.split()) for x in out]) >= 0.45:
+    target = config.BURST_TARGET
+    if len(out) < 3 or _cv([len(x.split()) for x in out]) >= target:
         return " ".join(out)
     for _ in range(1):                                   # one merge per paragraph, so it never chains
         lens = [len(x.split()) for x in out]
-        if len(out) < 3 or _cv(lens) >= 0.45:
+        if len(out) < 3 or _cv(lens) >= target:
             break
         pairs = [i for i in range(len(out) - 1)
                  if 6 <= lens[i] <= 18 and 6 <= lens[i + 1] <= 18
@@ -286,9 +291,45 @@ def paragraphs(md: str) -> str:
     return join_blocks(out)
 
 
+# ---------------------------------------------------------------- 9. classifier patterns
+_THREE = re.compile(r"\b([A-Za-z][\w'-]*(?: [\w'-]+){0,2}), ([\w'-]+(?: [\w'-]+){0,2}),? and ([\w'-]+(?: [\w'-]+){0,2})\b")
+
+
+def patterns(text: str) -> str:
+    out = []
+    for s in _sentences(text):
+        # "It's not just X, it's Y." -> "X matters. Y matters more."
+        m = re.match(r"^(?:It's|It is|This is) not (?:just|only|merely) ([^,;]{2,60})[,;] (?:it's|it is|but) (.+)$", s, re.I)
+        if m:
+            y = m.group(2).rstrip(".!?")
+            s = f"It's more than {m.group(1).strip()}. It's {y}."
+        # "While X, Y." -> "X. Still, Y."
+        m = re.match(r"^(?:While|Although|Though) ([^,]{8,90}), (.{8,})$", s)
+        if m and "⟦" not in m.group(1):
+            s = _cap(m.group(1).strip()) + ". Still, " + m.group(2)
+        # rule of three -> "A and B, plus C" (one per sentence, keeps every item)
+        m = _THREE.search(s)
+        if m and "⟦" not in m.group(0):
+            a, b, c = m.groups()
+            s = s[:m.start()] + f"{a} and {b}, plus {c}" + s[m.end():]
+        out.append(_cap(s))
+    return " ".join(out)
+
+
+_RECAP = re.compile(r"^(?:In short|Overall|All in all|Ultimately|In the end|Simply put|The bottom line is|"
+                    r"In conclusion|To sum up|In summary|At the end of the day)\b", re.I)
+
+
+def recaps(text: str) -> str:
+    sents = _sentences(text)
+    if len(sents) >= 3 and _RECAP.match(sents[-1]):
+        sents = sents[:-1]
+    return " ".join(sents)
+
+
 # ---------------------------------------------------------------- run
 _PARA_FUNCS = {"fillers": fillers, "transitions": transitions, "words": words, "punctuation": punctuation,
-               "sentences": sentences, "contractions": contractions}
+               "sentences": sentences, "contractions": contractions, "patterns": patterns, "recaps": recaps}
 _BLOCK_FUNCS = {"lists": lists, "paragraphs": paragraphs}
 
 

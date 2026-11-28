@@ -1,0 +1,31 @@
+Two media projects in Africa are using geo-mapping tools to expose eco-offenses, track organised crime syndicates in southern Africa and redefine development reporting.
+
+1. The Oxpeckers Center for Investigative Environmental Journalism
+
+The Oxpeckers Center for Investigative Environmental Journalism is Africa’s first data journalism project focusing on environmental issues. Based in South Africa, the non-profit center combines traditional investigative reporting with data analysis and geo-mapping tools.
+
+Oxpeckers hopes to improve the quality and impact of African environmental journalism by:
+
+The project has partnered with WildLeaks , the world’s first secure online whistleblower platform dedicated to wildlife crime.
+
+In an investigative piece titled “Angola's new resource curse,” Richard Grobler investigates the geo-political impact of Lobito Corridor between Angola and the Democratic Republic of Congo:
+
+2. Land Quest
+
+Land Quest , a project based in Nairobi, Kenya run by two journalists from Europe, two from Kenya and one from the US, uses geo-mapping tools to redefine the focus and audience of development reporting.
+
+The data portrays Kenya “as the battlefield for two competing financial interests: the flow of aid money from Europe to Kenya and multinational profits from Kenya to the Europe Union, Kenya’s second largest trading partner after China.”
+
+Through open data, the project shows “the need for developed and developing countries to become partners in development that work together to harmonize and regulate development and private sector investments through open data.”
+
+Land Quest investigation focuses on two hot spots in Kenya :
+
+Land Quest partners with newspaper El Mundo in Spain to publish their content and visualizations in Spanish, and it also makes it available in English to Kenyan media outlets.
+
+Land Quest hopes the project :
+
+One of the project's story on its website is about Kenya's “rose slaves” (workers in flower plantations) in Naivasha, one of the two towns the project focuses on:
+
+Another article looks at the conflict of interests in northwest desert town Turkana between business interests and foreign aid:
+
+Land Quest's investigation was financed by the European Journalism Centre and the Innovation in Development Reporting Grant Programme . The Africa Media Initiative provided the funding for EcoLab to develop the mapping platform. Internews in Kenya provided equipment and facilities for the investigation in Nairobi as well as the inspiration and a home for the project.

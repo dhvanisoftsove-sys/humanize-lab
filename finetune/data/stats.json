@@ -1,0 +1,12 @@
+{
+  "pairs_total": 6,
+  "train": 5,
+  "val": 1,
+  "made_this_run": 6,
+  "cost_this_run_usd": 0.027,
+  "models": [
+    "claude",
+    "openai"
+  ],
+  "system_prompt": "Rewrite the text so it reads as if a person wrote it. Keep the meaning, every fact and number, and the order of ideas. Return only the rewritten text."
+}

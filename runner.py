@@ -21,8 +21,9 @@ from article import (ArticleOptions, generate_by_sections, generate_combined, ge
                      generate_meta,
                      own_words_share, plain_with_spans, split_markdown, word_count)
 from detectors import available_detectors, run_all
-from humanize import (APPROACHES, article_stats, fix_flagged, humanizer_available, run_deep, run_humanizer,
-                      run_loop, run_multimodel)
+from humanize import (APPROACHES, article_stats, fact_guard, find_flagged, fix_flagged, humanizer_available,
+                      ollama_humanizer_available, run_deep, run_local_loop, run_humanizer, run_loop, run_multimodel,
+                      run_ollama_humanizer, run_tohuman, run_tohuman_sections, tohuman_available, tohuman_paragraphs)
 from llm import Usage
 from render import render_page
 
@@ -45,6 +46,7 @@ class ApproachResult:
     error: str = ""
     variety: float | None = None     # sentence-length variety (higher = more human-like)
     ai_phrases: int | None = None    # stock AI phrases + em dashes + semicolons
+    flesch: float | None = None      # reading ease (60-80 easy, under 50 hard to read)
     drafter: str = ""
 
     @property
@@ -110,6 +112,20 @@ def run_comparison(opts: ArticleOptions, approaches: list[str], *, drafters: lis
         if "D" in approaches:
             log("Skipping D: the detector loop needs a detector API key.")
             approaches = [a for a in approaches if a != "D"]
+    if "T" in approaches and not tohuman_available():
+        log("Skipping T: TOHUMAN_API_KEY not set in .env.")
+        approaches = [a for a in approaches if a != "T"]
+    if "X" in approaches and not tohuman_available():
+        log("Skipping X: it needs TOHUMAN_API_KEY in .env.")
+        approaches = [a for a in approaches if a != "X"]
+    if "L" in approaches:
+        import localdetect
+        if not localdetect.available():
+            log(f"Skipping L: local detector not available ({localdetect.why_unavailable()}).")
+            approaches = [a for a in approaches if a != "L"]
+    if "O" in approaches and not ollama_humanizer_available():
+        log("Skipping O: Ollama is not reachable or OLLAMA_HUMANIZER_MODEL is not set.")
+        approaches = [a for a in approaches if a != "O"]
     if "E" in approaches and not humanizer_available():
         log("Skipping E: HUMANIZER_URL / HUMANIZER_API_KEY not set.")
         approaches = [a for a in approaches if a != "E"]
@@ -126,8 +142,8 @@ def run_comparison(opts: ArticleOptions, approaches: list[str], *, drafters: lis
         rlabel = config.MODELS[rewriter]["label"]
 
         styled_draft, styled_cost, styled_secs, styled_error = None, 0.0, 0.0, ""
-        if any(c in approaches for c in "BDE"):
-            # One shared styled draft per drafting model, so B-E are compared on the same starting text.
+        if any(c in approaches for c in "BDETO"):
+            # One shared styled draft per drafting model, so B-E/T/O are compared on the same starting text.
             log(f"{dlabel}: writing the styled draft (shared by B–E)…")
             u, t = Usage(), time.time()
             try:
@@ -138,8 +154,11 @@ def run_comparison(opts: ArticleOptions, approaches: list[str], *, drafters: lis
             styled_cost, styled_secs = u.cost, time.time() - t
 
         for code in approaches:
-            if code == "I":
-                continue                     # runs once after this loop, alternating models
+            if code in ("I", "X"):
+                continue                     # run once after this loop, not per model
+            if code == "L":
+                results.extend(_run_local(opts, drafter, sample_area, detectors, score_with_api, out_dir, log))
+                continue
             name = f"{APPROACHES[code]} · {dlabel}"
             if code == "D":
                 name += f" (rewrite: {rlabel})"
@@ -171,13 +190,19 @@ def run_comparison(opts: ArticleOptions, approaches: list[str], *, drafters: lis
                     elif code == "E":
                         log(f"E · {dlabel}: sending paragraphs to the humanizer API…")
                         md = run_humanizer(draft, opts.keyword)
+                    elif code == "T":
+                        log(f"T · {dlabel}: sending the B draft to to/human…")
+                        md, _info = run_tohuman(draft, opts.keyword, log=log)
+                    elif code == "O":
+                        log(f"O · {dlabel}: humanizing the B draft locally with Ollama ({config.OLLAMA_HUMANIZER_MODEL})…")
+                        md = run_ollama_humanizer(draft, opts.keyword, log=log)
 
                 res.markdown = md
                 res.meta = generate_meta(md, opts, usage)
                 res.html = render_page(md, res.meta, opts)
                 res.words = word_count(md)
                 st = article_stats(md)
-                res.variety, res.ai_phrases = st["variety"], st["ai_phrases"]
+                res.variety, res.ai_phrases, res.flesch = st["variety"], st["ai_phrases"], st["flesch"]
                 last = res.loop_history[-1] if res.loop_history else None
                 if last and last.get("flagged") == 0:
                     # The loop's last round already scored this exact text: reuse it (saves quota).
@@ -188,7 +213,7 @@ def run_comparison(opts: ArticleOptions, approaches: list[str], *, drafters: lis
             except Exception as e:
                 res.error = f"{type(e).__name__}: {e}"
                 log(f"{res.code} failed: {res.error}")
-            shared = code in ("B", "D", "E")
+            shared = code in ("B", "D", "E", "T", "O")
             res.cost = round(usage.cost + (styled_cost if shared else 0.0), 4)
             res.seconds = round(time.time() - t0 + (styled_secs if shared else 0.0), 1)
             results.append(res)
@@ -199,6 +224,8 @@ def run_comparison(opts: ArticleOptions, approaches: list[str], *, drafters: lis
 
     if "I" in approaches:
         results.append(_run_combined(opts, drafters, sample_area, detectors, score_with_api, out_dir, log))
+    if "X" in approaches:
+        results.extend(_run_combo(opts, drafters, sample_area, detectors, score_with_api, out_dir, log))
 
     save_summary(results, opts, out_dir)
     log(f"Saved to {out_dir}")
@@ -226,7 +253,7 @@ def _run_combined(opts, drafters, sample_area, detectors, score_with_api, out_di
         res.html = render_page(md, res.meta, opts)
         res.words = word_count(md)
         st = article_stats(md)
-        res.variety, res.ai_phrases = st["variety"], st["ai_phrases"]
+        res.variety, res.ai_phrases, res.flesch = st["variety"], st["ai_phrases"], st["flesch"]
         res.name += f" · shape: {shape}"
         if detectors and score_with_api:
             res.scores = _score(md, detectors)
@@ -239,6 +266,179 @@ def _run_combined(opts, drafters, sample_area, detectors, score_with_api, out_di
         (out_dir / f"{res.code}.md").write_text(res.markdown, encoding="utf-8")
         (out_dir / f"{res.code}.html").write_text(res.html, encoding="utf-8")
     return res
+
+
+def _finish(res: ApproachResult, md: str, opts: ArticleOptions, detectors, score: bool, out_dir: Path) -> ApproachResult:
+    res.markdown = md
+    res.html = render_page(md, res.meta, opts)
+    res.words = word_count(md)
+    st = article_stats(md)
+    res.variety, res.ai_phrases, res.flesch = st["variety"], st["ai_phrases"], st["flesch"]
+    if detectors and score:
+        res.scores = _score(md, detectors)
+    (out_dir / f"{res.code}.md").write_text(md, encoding="utf-8")
+    (out_dir / f"{res.code}.html").write_text(res.html, encoding="utf-8")
+    return res
+
+
+def _run_combo(opts, drafters, sample_area, detectors, score_with_api, out_dir, log,
+               writer: str | None = None, shape: str | None = None) -> list[ApproachResult]:
+    """Approach X: I with one writer and a fixed shape -> all pattern tweaks -> to/human (heavy) per section
+    -> fact guard -> light punctuation/contractions pass. Every step is saved as its own version, plus the
+    other order (to/human first, then tweaks), so you can see which step lowers the detector scores."""
+    import tweaker
+
+    writer = writer or config.COMBO_WRITER
+    if not config.ready(writer):
+        writer = next((d for d in drafters if config.ready(d)), drafters[0])
+        log(f"X: {config.COMBO_WRITER} is not ready, writing with {writer} instead.")
+    shape = shape or config.COMBO_SHAPE
+    if shape not in prompts.SHAPES:
+        shape = random.choice(list(prompts.SHAPES))
+    intensity = config.COMBO_TOHUMAN_INTENSITY
+    root = f"X-{writer}"
+    base_name = f"X · {config.MODELS[writer]['label']} · shape: {shape}"
+    usage, t0 = Usage(), time.time()
+    made: list[ApproachResult] = []
+
+    def version(suffix: str, label: str, md: str, meta: dict) -> ApproachResult:
+        res = ApproachResult(root + suffix, f"{base_name} · {label}", drafter=writer, meta=dict(meta))
+        _finish(res, md, opts, detectors, score_with_api, out_dir)
+        made.append(res)
+        return res
+
+    try:
+        pool = area_samples(sample_area)
+        picked = random.sample(pool, min(2, len(pool)))
+        log(f"X: writing with {config.MODELS[writer]['label']}, shape '{shape}', {len(picked)} example article(s)…")
+        draft = generate_combined(opts, usage=usage, writers=[writer], samples=picked, shape=shape, log=log)
+        share = own_words_share(opts.notes, draft)
+        if share is not None:
+            log(f"X: about {share:.0%} of the article is your own wording.")
+        meta = generate_meta(draft, opts, usage)
+        version("@draft", "1 draft (I only)", draft, meta)
+
+        tweaked = tweaker.apply(draft, tweaker.ORDER)
+        version("@tweaked", "2 + all tweaks", tweaked, meta)
+
+        log(f"X: sending the tweaked version to to/human ({intensity})…")
+        human, info = run_tohuman_sections(tweaked, opts.keyword, intensity, log=log)
+        human, n = fact_guard(tweaked, human, opts.keyword)
+        if n:
+            log(f"X: fact guard put back {n} paragraph(s) where to/human lost a number, link or the keyword.")
+        version("@tohuman", f"3 + to/human {intensity}", human, meta)
+
+        final = tweaker.apply(human, ["punctuation", "contractions"])
+        version("", "4 final (+ punctuation, contractions)", final, meta)
+
+        log(f"X: other order, to/human ({intensity}) on the draft first, then all tweaks…")
+        h2, _ = run_tohuman_sections(draft, opts.keyword, intensity, log=log)
+        h2, n2 = fact_guard(draft, h2, opts.keyword)
+        if n2:
+            log(f"X: fact guard put back {n2} paragraph(s) in the other order.")
+        version("@tohuman-then-tweaks", f"alt: to/human {intensity}, then all tweaks", tweaker.apply(h2, tweaker.ORDER), meta)
+        log(f"X: used about {info['words_sent'] * 2} to/human words in total.")
+    except Exception as e:
+        err = ApproachResult(root, base_name, drafter=writer, error=f"{type(e).__name__}: {e}")
+        log(f"X failed: {err.error}")
+        made.append(err)
+    cost = round(usage.cost, 4)
+    for r in made:
+        r.cost, r.seconds = cost, round(time.time() - t0, 1)
+    return made
+
+
+def _run_local(opts, drafter, sample_area, detectors, score_with_api, out_dir, log) -> list[ApproachResult]:
+    """Approach L: draft (I when there are notes, else section by section) -> all tweaks -> local score ->
+    fix the worst paragraphs (free word swap + targeted rewrite) -> rescore, up to LOCAL_ROUNDS.
+    No humanizer or detector API. Every round is saved as a version (L-claude@r0, @r1, ..., final L-claude)."""
+    import tweaker
+
+    root = f"L-{drafter}"
+    label = config.MODELS[drafter]["label"]
+    usage, t0 = Usage(), time.time()
+    made: list[ApproachResult] = []
+    try:
+        if opts.notes.strip():
+            pool = area_samples(sample_area)
+            picked = random.sample(pool, min(2, len(pool)))
+            shape = config.COMBO_SHAPE if config.COMBO_SHAPE in prompts.SHAPES else random.choice(list(prompts.SHAPES))
+            log(f"L · {label}: writing from your notes (shape '{shape}')…")
+            draft = generate_combined(opts, usage=usage, writers=[drafter], samples=picked, shape=shape, log=log)
+        else:
+            log(f"L · {label}: no notes, writing section by section…")
+            draft = generate_by_sections(opts, usage=usage, drafter=drafter)
+        meta = generate_meta(draft, opts, usage)
+        md = tweaker.apply(draft, tweaker.ORDER)
+        rewriter = config.rewriter_for(drafter)
+        snaps: list[tuple[int, str]] = []
+        md, history = run_local_loop(md, opts.keyword, usage, rewriter, log=log,
+                                     on_round=lambda n, m, d: snaps.append((n, m)))
+        md = tweaker.apply(md, ["punctuation", "contractions"])
+        versions = [("@draft", "draft", draft)] + [(f"@r{n}", f"round {n}" + (" (after tweaks)" if n == 0 else ""), m)
+                                                  for n, m in snaps[:-1]] + [("", "final", md)]
+        for suffix, name, text in versions:
+            res = ApproachResult(root + suffix, f"L · Local loop · {label} · {name}", drafter=drafter, meta=dict(meta))
+            _finish(res, text, opts, detectors, score_with_api or suffix == "", out_dir)
+            made.append(res)
+        made[-1].loop_history = history
+    except Exception as e:
+        made.append(ApproachResult(root, f"L · Local loop · {label}", drafter=drafter, error=f"{type(e).__name__}: {e}"))
+        log(f"L failed: {made[-1].error}")
+    for r in made:
+        r.cost, r.seconds = round(usage.cost, 4), round(time.time() - t0, 1)
+    return made
+
+
+def calibration() -> list[dict]:
+    """How closely the Local AI score follows each manual detector over all saved runs (Pearson r)."""
+    if not SCOREBOARD.exists():
+        return []
+    with open(SCOREBOARD, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    if not rows or "Local AI" not in rows[0]:
+        return []
+    out = []
+    for col in [c for c in rows[0] if c.endswith("(manual)")]:
+        pairs = [(float(r["Local AI"]), float(r[col])) for r in rows if r.get("Local AI") and r.get(col)]
+        if len(pairs) < 3:
+            out.append({"detector": col, "versions": len(pairs), "correlation": None})
+            continue
+        xs, ys = zip(*pairs)
+        mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+        cov = sum((x - mx) * (y - my) for x, y in pairs)
+        sx = sum((x - mx) ** 2 for x in xs) ** 0.5
+        sy = sum((y - my) ** 2 for y in ys) ** 0.5
+        out.append({"detector": col, "versions": len(pairs),
+                    "correlation": round(cov / (sx * sy), 2) if sx and sy else None})
+    return out
+
+
+SCOREBOARD = RUNS_DIR / "scoreboard.csv"
+
+
+def update_scoreboard(results: list[ApproachResult], opts: ArticleOptions, out_dir: Path) -> None:
+    """One row per version across all runs, so you can compare chains over many keywords."""
+    rows = []
+    if SCOREBOARD.exists():
+        with open(SCOREBOARD, newline="", encoding="utf-8") as f:
+            rows = [r for r in csv.DictReader(f) if r.get("run") != out_dir.name]
+    for r in results:
+        if not r.scores:
+            continue
+        rows.append({"run": out_dir.name, "keyword": opts.keyword, "version": r.code, "name": r.name,
+                     **{k: (round(v * 100, 1) if isinstance(v, (int, float)) else "") for k, v in r.scores.items()},
+                     "avg_ai_%": round(r.avg_score * 100, 1) if r.avg_score is not None else "",
+                     "flesch": r.flesch if r.flesch is not None else ""})
+    if not rows:
+        return
+    fixed = ["run", "keyword", "version", "name"]
+    tail = ["avg_ai_%", "flesch"]
+    dets = [k for k in dict.fromkeys(k for r in rows for k in r) if k not in fixed + tail]
+    with open(SCOREBOARD, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fixed + dets + tail, restval="")
+        w.writeheader()
+        w.writerows(rows)
 
 
 MANUAL_QUILLBOT = "QuillBot (manual)"
@@ -255,7 +455,7 @@ def add_manual_result(opts: ArticleOptions, md: str, out_dir: Path, results: lis
         res.html = render_page(md, res.meta, opts)
         res.words = word_count(md)
         st = article_stats(md)
-        res.variety, res.ai_phrases = st["variety"], st["ai_phrases"]
+        res.variety, res.ai_phrases, res.flesch = st["variety"], st["ai_phrases"], st["flesch"]
         if detectors:
             res.scores = _score(md, detectors)
     except Exception as e:
@@ -271,8 +471,11 @@ def add_manual_result(opts: ArticleOptions, md: str, out_dir: Path, results: lis
 
 
 def apply_fix(opts: ArticleOptions, base: ApproachResult, flagged: str, out_dir: Path,
-              results: list[ApproachResult]) -> tuple[ApproachResult | None, str]:
-    """Rewrite the paragraphs containing sentences QuillBot flagged; add the result as a new version."""
+              results: list[ApproachResult], method: str = "llm") -> tuple[ApproachResult | None, str]:
+    """Rewrite the paragraphs containing sentences a detector flagged; add the result as a new version.
+    method "llm" = the drafting/rewrite model, "tohuman" = only those paragraphs go to to/human (heavy)."""
+    if method == "tohuman":
+        return _apply_fix_tohuman(opts, base, flagged, out_dir, results)
     drafter = base.drafter or base.code.split("+")[0].split("-")[-1]
     if drafter in config.DRAFTERS:
         rewriter = config.rewriter_for(drafter)
@@ -284,14 +487,15 @@ def apply_fix(opts: ArticleOptions, base: ApproachResult, flagged: str, out_dir:
         return None, ("None of the pasted sentences were found in this article. Copy them from QuillBot exactly, "
                       "one per line.")
     root = base.code.split("+fix")[0]
-    k = 1 + max([int(r.code.split("+fix")[1]) for r in results if r.code.startswith(root + "+fix")] or [0])
+    k = 1 + max([int(re.sub(r"\D.*", "", r.code.split("+fix")[1]) or 0) for r in results
+                 if r.code.startswith(root + "+fix")] or [0])
     res = ApproachResult(f"{root}+fix{k}", f"{base.name.split(' · fix')[0]} · fix {k}", markdown=md, drafter=drafter)
     try:
         res.meta = generate_meta(md, opts, usage)
         res.html = render_page(md, res.meta, opts)
         res.words = word_count(md)
         st = article_stats(md)
-        res.variety, res.ai_phrases = st["variety"], st["ai_phrases"]
+        res.variety, res.ai_phrases, res.flesch = st["variety"], st["ai_phrases"], st["flesch"]
     except Exception as e:
         res.error = f"{type(e).__name__}: {e}"
     res.cost = round(usage.cost, 4)
@@ -303,6 +507,31 @@ def apply_fix(opts: ArticleOptions, base: ApproachResult, flagged: str, out_dir:
     msg = f"Rewrote {n} paragraph(s) with {config.MODELS[rewriter]['label']}. Added as {res.code}."
     if missing:
         msg += f" {len(missing)} sentence(s) weren't found (QuillBot may have changed spacing or quotes)."
+    return res, msg
+
+
+def _apply_fix_tohuman(opts, base, flagged, out_dir, results):
+    idxs, missing = find_flagged(base.markdown, flagged)
+    if not idxs:
+        return None, "None of the pasted sentences were found in this article. Copy them exactly, one per line."
+    t0 = time.time()
+    intensity = config.COMBO_TOHUMAN_INTENSITY
+    md, n_words = tohuman_paragraphs(base.markdown, idxs, opts.keyword, intensity)
+    md, restored = fact_guard(base.markdown, md, opts.keyword)
+    root = base.code.split("+fix")[0]
+    k = 1 + max([int(re.sub(r"\D.*", "", r.code.split("+fix")[1]) or 0) for r in results
+                 if r.code.startswith(root + "+fix")] or [0])
+    res = ApproachResult(f"{root}+fix{k}", f"{base.name.split(' · fix')[0]} · fix {k} (to/human)",
+                         drafter=base.drafter, meta=dict(base.meta))
+    _finish(res, md, opts, None, False, out_dir)
+    res.seconds = round(time.time() - t0, 1)
+    results.append(res)
+    save_summary(results, opts, out_dir)
+    msg = f"Sent {len(idxs)} paragraph(s) ({n_words} words) to to/human {intensity}. Added as {res.code}."
+    if restored:
+        msg += f" {restored} paragraph(s) were put back because a number, link or the keyword went missing."
+    if missing:
+        msg += f" {len(missing)} sentence(s) weren't found."
     return res, msg
 
 
@@ -324,7 +553,7 @@ def apply_tweaks(opts: ArticleOptions, base: ApproachResult, names: list[str], o
             res.html = render_page(md, res.meta, opts)
             res.words = word_count(md)
             st = article_stats(md)
-            res.variety, res.ai_phrases = st["variety"], st["ai_phrases"]
+            res.variety, res.ai_phrases, res.flesch = st["variety"], st["ai_phrases"], st["flesch"]
         except Exception as e:
             res.error = f"{type(e).__name__}: {e}"
         results[:] = [r for r in results if r.code != code] + [res]
@@ -335,20 +564,62 @@ def apply_tweaks(opts: ArticleOptions, base: ApproachResult, names: list[str], o
     return made
 
 
+def apply_tohuman(opts: ArticleOptions, base: ApproachResult, intensity: str, out_dir: Path,
+                  results: list[ApproachResult], log=print) -> tuple[ApproachResult, str]:
+    """Run any existing article through to/human and add it as a new version."""
+    t0 = time.time()
+    md, info = run_tohuman(base.markdown, opts.keyword, intensity, log=log)
+    code = f"{base.code.split('~')[0]}~tohuman-{intensity}"
+    res = ApproachResult(code, f"{base.name.split(' · tweak')[0]} · to/human {intensity}", markdown=md,
+                         drafter=base.drafter, meta=dict(base.meta))
+    res.html = render_page(md, res.meta, opts)
+    res.words = word_count(md)
+    st = article_stats(md)
+    res.variety, res.ai_phrases, res.flesch = st["variety"], st["ai_phrases"], st["flesch"]
+    res.seconds = round(time.time() - t0, 1)
+    results[:] = [r for r in results if r.code != code] + [res]
+    (out_dir / f"{code}.md").write_text(md, encoding="utf-8")
+    (out_dir / f"{code}.html").write_text(res.html, encoding="utf-8")
+    save_summary(results, opts, out_dir)
+    return res, (f"Added {code}. Used {info['words_sent']} to/human words. "
+                 f"to/human's own detectability estimate: {info.get('detectability', 'n/a')}.")
+
+
+def apply_ollama_humanizer(opts: ArticleOptions, base: ApproachResult, out_dir: Path,
+                           results: list[ApproachResult], log=print) -> tuple[ApproachResult, str]:
+    """Run any existing article through the local Ollama humanizer and add it as a new version."""
+    t0 = time.time()
+    md = run_ollama_humanizer(base.markdown, opts.keyword, log=log)
+    code = f"{base.code.split('~')[0]}~ollama"
+    res = ApproachResult(code, f"{base.name.split(' · tweak')[0]} · Ollama humanizer", markdown=md,
+                         drafter=base.drafter, meta=dict(base.meta))
+    res.html = render_page(md, res.meta, opts)
+    res.words = word_count(md)
+    st = article_stats(md)
+    res.variety, res.ai_phrases, res.flesch = st["variety"], st["ai_phrases"], st["flesch"]
+    res.seconds = round(time.time() - t0, 1)
+    results[:] = [r for r in results if r.code != code] + [res]
+    (out_dir / f"{code}.md").write_text(md, encoding="utf-8")
+    (out_dir / f"{code}.html").write_text(res.html, encoding="utf-8")
+    save_summary(results, opts, out_dir)
+    return res, f"Added {code} using local Ollama model {config.OLLAMA_HUMANIZER_MODEL} ({res.seconds}s)."
+
+
 def save_summary(results: list[ApproachResult], opts: ArticleOptions, out_dir: Path) -> None:
     det_names = list(dict.fromkeys(k for r in results for k in r.scores))
     with open(out_dir / "results.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["approach", *det_names, "avg_ai_score", "passes", "sentence_variety", "ai_phrases", "words",
+        w.writerow(["approach", *det_names, "avg_ai_score", "passes", "sentence_variety", "ai_phrases", "flesch", "words",
                     "cost_usd", "seconds", "error"])
         for r in results:
             w.writerow([r.name, *[r.scores.get(n, "") for n in det_names], r.avg_score, r.passes,
-                        r.variety, r.ai_phrases, r.words, r.cost, r.seconds, r.error])
+                        r.variety, r.ai_phrases, r.flesch, r.words, r.cost, r.seconds, r.error])
     (out_dir / "run.json").write_text(json.dumps({
         "options": {k: v for k, v in asdict(opts).items() if k != "samples"},
         "threshold": config.FLAG_THRESHOLD,
         "results": [{k: v for k, v in asdict(r).items() if k not in ("markdown", "html")} for r in results],
     }, indent=2), encoding="utf-8")
+    update_scoreboard(results, opts, out_dir)
 
 
 def main():

@@ -1,0 +1,31 @@
+Last year's Developing Latin America event evolved through several segments according to individual schedules for each of the 12 participating countries. The first segment was called the Apps Challenge , during which everybody had different activities such as conferences, hackathons , presentations of projects and other events throughout the month of October, ending the segment on 26 October with Demo Day [es].
+
+The next segment was called Regional Acceleration . The 34 national winners resulting from the evaluations from Demo Day, who had a month to improve their apps, had the option of applying for this segment which consisted of building up the applications that had been developed with the help of Socialab , [click lower left corner for English] an organization specializing in supporting these enterprises.
+
+After the period of nominations and evaluation by the jury , the six winners of the Regional Acceleration were announced on January 10, three in the form of in person presentations (in Santiago, Chile), and three remotely. They will receive Socialab support for three months.
+
+The in-person Acceleration winners were:
+
+The remote Acceleration winners were:
+
+Given that two Ecuadorian apps took two out of three places in the in-person Regional Acceleration, there were various reactions from that country. For example, Fundapi, the the partner organization for Developing Latin America Ecuador, was among the first to congratulate them:
+
+While the Center for Entrepreneurship at the Polytechnic School of the Coast (ESPOL in Spanish) commented [es]:
+
+Afterwards, ECStartups [es] organized a Hangout with the members of the Ayni group, headed by Luis Bajaña, and Dromos, led by Jorge Domínguez, José Espinoza and David Chang.
+
+The Remote Acceleration starts this month, in February, and ends in April. During this time, Socialab will train the winning teams on topics such as Lean Startup, Business Model Canvas, Design Thinking, etc., and will give them the tools to measure the social impact.
+
+In the case of the in-person Acceleration, which will start in March and end in May, apart from the training mentioned above, the teams will participate in an activity of co-creation “on the ground” with potential users and/or customers. They will also carry out their communication and financial plans, and seek funding for the sustainability of their projects. This is besides, of course, the prize of US $10,000 per team.
+
+In conclusion, here’s a video summary of the Apps Challenge for Developing Latin America 2013:
+
+Other related posts:
+
+2011 Desarrollando América Latina – 30 horas de tecnología y sociedad [es] Developing Latin America Open Data Project
+
+2012 Developing Latin America 2012 Developing Latin America Draws Near Day 1 of Developing Latin America 2012 Day 2 of Developing Latin American 2012 Winning Applications from Latin America's Biggest Hackathon
+
+2013
+
+Developing Latin America 2013: Apps Challenge for Social Impact This Weekend at Developing Latin America Apps Challenge Part I This Weekend at Developing Latin America Apps Challenge Part II ¡DemoDay en Desarrollando América Latina! [es]

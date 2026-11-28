@@ -1,0 +1,21 @@
+Facebook went down for a half an hour worldwide on June 19. Not a big deal, right? Wrong, at least in Hong Kong. The incident hit a nerve in the city, where some pro-democratic reform websites have recently suffered massive DDoS attacks suspected to be the work of mainland China.
+
+Since June 14 the voting platform for an unofficial referendum on electoral reform has suffered outages, thanks to the attacks involving ten of thousands of computer networks throughout the globe, according to CloudFlare CEO Matthew Prince via local newspaper Ming Pao's report . He is involved in helping the Public Opinion Programme at the University of Hong Kong to defend against the attack.
+
+Hong Kongers believe that Beijing is behind it because the referendum advocates the people's right to nominate candidates for the city's chief executive. China has promised a direct vote in the next chief executive election, but says Hong Kong's constitution — the Basic Law — requires a committee to nominate the candidates, something Hong Kongers fear the mainland could essentially control.
+
+Despite the attack, 700,000 people have voted in the referendum so far.
+
+A few days later on June 18, another round of DDoS attacks paralyzed Apple Daily's websites for more than 10 hours. The media corporate is one of the few mainstream media outlets critical of the Beijing government. During the 10 hours when Apple Daily was offline, the newspaper posted their news updates on Facebook, YouTube and Instagram.
+
+The following day, Facebook's temporary outage made many people anxious. Yuen Chan, an experienced journalist and journalism lecturer in Hong Kong, captured the sentiment in her blog:
+
+She explains further why Hong Kongers feel so desperate when Facebook is down:
+
+A post from blogger “Dead Sister Still Alive” (姐死姐還在) about “The end of the world without Facebook” echoed Yuen Chan's concern about censorship and freedom of expression:
+
+Immediately following the attack, speculation about China's possible involvement took off. According to an expert from Taiwan , the Facebook downtime corresponded to a sudden barrage of traffic from China to the United States. Another Internet security expert said Facebook was under a large-scale DDoS attack, in which many compromised systems assail a single target.
+
+Facebook later blamed the outage on a software update issue . With tensions between Hong Kong and China still high, however, that may not be much comfort.
+
+Follow our in-depth coverage: Hong Kong's Umbrella Revolution

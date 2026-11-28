@@ -1,0 +1,17 @@
+Over the course of the last month, several blogs [es] and media outlets have reported on the dismantling of wifi networks in the capital city of Havana, Cuba, by the country's authorities.
+
+These artisanal networks are not connected to the Internet, and work through high-power devices that amplify the wireless signal, like NanoM2, which are purchased in the black market at prices reaching USD $230.
+
+The networks are primarily used to play games, share TV shows, series, and movies. At his blog , La red cubana , Larry Press reports that when you hear of a network with anywhere between 120 and 400 users, you could imagine 120 to 400 users simultaneously downloading archives, posting content on social media, and communicating with each other. “But this is unrealistic,” he says. According to Press, the devices used to create and operate these networks, specifically the NanoM2, have certain merits, but do not allow “multiple users to simultaneously download the latest episode of their favorite television show from a PC server or browse the Web”.
+
+To date, Cuban authorities had not impeded these informal connections, but the existence of groups of friends and neighbors that “began to link their personal routers about a decade ago for use in multiplayer computer games” was known, the Miami Herald noted .
+
+Larry Press explains:
+
+In a Facebook debate a few weeks ago on telecommunications and Internet access in Cuba , Yosbani Deya pointed out that “the Agency of Control and Supervision of the Ministry of Communications of Cuba (…) prohibits by law any radiation over 100mW in WiFi APs of 2,4GHz”.
+
+Nonetheless, journalist and professor Milena Recio, said that [es]:
+
+To date, it is not known if wifi networks will continue to be dismantled in municipalities throughout Havana and others located in different provinces in the country. Larry Press ventures to say that it could be a pressure and control mechanism “to intimidate users in a context where there is uncertainty about what the rules are”. Another possibility is that “these networks could be seen as a threat to ETECSA's revenues.”
+
+The featured image in this post is by Ed Yourdon from Flickr, used under the CC-BY-NC-SA 2.0 license.

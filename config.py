@@ -83,6 +83,34 @@ SAPLING_URL = os.getenv("SAPLING_URL", "https://api.sapling.ai/api/v1/aidetect")
 ORIGINALITY_API_KEY = os.getenv("ORIGINALITY_API_KEY", "")
 ORIGINALITY_URL = os.getenv("ORIGINALITY_URL", "https://api.originality.ai/api/v1/scan/ai")
 
+# --- to/human humanizer (approach T and the per-article button) ---------------------
+TOHUMAN_API_KEY = os.getenv("TOHUMAN_API_KEY", "")
+TOHUMAN_URL = os.getenv("TOHUMAN_URL", "https://tohuman.io/api/v1")
+TOHUMAN_INTENSITY = os.getenv("TOHUMAN_INTENSITY", "medium")   # minimal | subtle | medium | heavy
+COMBO_TOHUMAN_INTENSITY = os.getenv("COMBO_TOHUMAN_INTENSITY", "heavy")   # used by approach X
+COMBO_SHAPE = os.getenv("COMBO_SHAPE", "mistake")   # approach X opening shape, or "random"
+COMBO_WRITER = os.getenv("COMBO_WRITER", "openai")  # approach X writer model (falls back if not ready)
+
+# --- Local detector + fixer (approach L; no third-party API) -----------------
+LOCAL_DETECTOR = os.getenv("LOCAL_DETECTOR", "true").strip().lower() in ("1", "true", "yes")
+LOCAL_LM_MODEL = os.getenv("LOCAL_LM_MODEL", "gpt2")                   # small causal LM for perplexity
+LOCAL_CLASSIFIER_MODEL = os.getenv("LOCAL_CLASSIFIER_MODEL", "")       # optional, e.g. Hello-SimpleAI/chatgpt-detector-roberta
+LOCAL_PPL_PIVOT = _f("LOCAL_PPL_PIVOT", 30.0)       # perplexity where the local score is 50/50
+LOCAL_TARGET = _f("LOCAL_TARGET", 0.35)             # approach L stops when the local score is below this
+LOCAL_ROUNDS = int(_f("LOCAL_ROUNDS", 3))
+LOCAL_WORST_SHARE = _f("LOCAL_WORST_SHARE", 0.2)    # share of paragraphs fixed per round
+LOCAL_SWAP_MIN_DROP = _f("LOCAL_SWAP_MIN_DROP", 0.03)   # word swap: how much less predictable (mean log-prob)
+LOCAL_SWAP_MAX_DROP = _f("LOCAL_SWAP_MAX_DROP", 0.45)   # ... but not so much it reads as nonsense
+BURST_TARGET = _f("BURST_TARGET", 0.55)             # sentence-length spread the 'sentences' tweak aims for
+
+# Detectors you check by hand (no API). One score box per name in each result tab.
+MANUAL_DETECTORS = [d.strip() for d in os.getenv(
+    "MANUAL_DETECTORS", "Grammarly,WriteHuman,ZeroGPT,CleverHumanizer,QuillBot").split(",") if d.strip()]
+
+# --- Local Ollama humanizer (approach O and the per-article button) ----------
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/")
+OLLAMA_HUMANIZER_MODEL = os.getenv("OLLAMA_HUMANIZER_MODEL", "hf.co/gohumanize/gohumanize-open-humanizer:Q4_K_M").strip()
+
 # --- Optional third-party humanizer (approach E) -----------------------------
 HUMANIZER_URL = os.getenv("HUMANIZER_URL", "")
 HUMANIZER_API_KEY = os.getenv("HUMANIZER_API_KEY", "")

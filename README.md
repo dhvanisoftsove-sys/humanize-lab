@@ -16,6 +16,9 @@ side. Claude is the default primary; pick one or both in the app ("Draft with").
 | G | From your notes | You type rough notes in your own words; the AI keeps your wording and only adds structure and short connecting sentences. Shows what share of the article is your wording. The most reliable way to get very low scores |
 | H | Section by section | Like B, but plans an outline and writes each section in its own call with your samples, so the voice drifts less |
 | I | Combined | Your notes (required) + 2 random example articles from a topic-area folder + an outline with a random opening shape (story, mistake, direct answer, reader's question, contrarian) + section-by-section writing where the ticked models take turns. Runs once, not per model |
+| T | to/human | B's draft sent to the to/human API |
+| L | Local loop | **No humanizer or detector API.** A free local detector (`localdetect.py`: GPT-2 perplexity + burstiness + AI tells, optional open-source classifier) scores every paragraph. The worst 20% get a free word swap (less predictable synonyms, picked by GPT-2) and then a targeted rewrite telling your LLM exactly which words were too predictable and how flat the rhythm is. Repeats up to 3 rounds; every round is saved (`L-claude@r0`, `@r1`, final `L-claude`). Uses your notes if you add them |
+| X | Best combo | Approach I with one writer (default OpenAI) and a fixed shape (default "mistake"), then all pattern tweaks, then to/human **heavy** one section at a time, then a fact guard and a light punctuation/contractions pass. Saves every step (`X-openai@draft`, `@tweaked`, `@tohuman`, the final `X-openai`) plus the other order (`@tohuman-then-tweaks`). Needs notes and `TOHUMAN_API_KEY`; uses about 2× the article's words of to/human credit |
 | Q | QuillBot Humanizer (manual) | Any draft, humanized in your QuillBot Premium account, pasted back and scored |
 
 Tick the models and approaches you want on the main screen (default: B with Claude only). Results are labelled like `A-claude`, `B-openai`, `Q-B-claude`, `B-claude+fix1`. Titles and meta descriptions are
@@ -39,6 +42,19 @@ API keys are per account, not per model. Make sure each account has credits or a
 copy each key when it's created (it's shown once).
 
 ## Getting scores down without a detector API
+
+**Free local route (approach L):** `pip install torch transformers nltk`, then tick L. The "Local AI" column appears
+for every version. It measures the same things ZeroGPT/GPTZero do (perplexity and burstiness) plus the pattern tells
+classifiers learn. Check a few versions in ZeroGPT/Grammarly/WriteHuman, type the scores in and press *Save scores*:
+the **calibration** box shows whether the local score moves with each real detector. Tune `LOCAL_PPL_PIVOT` and
+`LOCAL_TARGET` in `.env` if it doesn't. New tweaks: **patterns** (rule of three, "not just X, it's Y", "While X…") and
+**recaps** (drops "Overall…" closers).
+
+**Fastest route:** run **X** with your notes, check the five versions in your detectors, type the scores into each tab
+(one box per detector, set the list with `MANUAL_DETECTORS` in `.env`) and press *Save scores*. Every saved run is added to
+`runs/scoreboard.csv`, so after 3–5 keywords you can see which step actually lowers each detector. If a detector still
+highlights sentences, use *Fix flagged sentences* → *to/human* to resend only those paragraphs.
+The **Reading ease** column catches versions that pass but read badly (under 50 = check it by eye).
 
 1. **Use G with real notes** (150–400 words in your own words). No prompt beats human wording; this is the closest to 0%.
    For fully automatic runs, fill in **First-hand facts** (Advanced settings) and compare B and H.
