@@ -1,0 +1,27 @@
+If a blogger writes a scathing review of a restaurant, it's natural that the headline would match the tone of the article. After all, a unique, accurate title is part of Google's official advice for improving the positioning of a webpage in its search results.
+
+But a blogger in France called “L'Irrégulière” was ordered to pay damages and court fees totaling 2,500 euros (3,400 U.S. dollars) for doing just that after the restaurant filed a complaint.
+
+Appalled by what she considered to be unwelcoming staff and poor service during a meal at the end of August 2013 in Cap Ferret, the blogger published a biting review of Il Giardino on her French-language literary blog Cultur'elle . The article, titled “The place to avoid in Cap Ferret: Il Giardino”, ranked highly in the results of a Google search for the eatery.
+
+This angered the restaurant owner, so she took the blogger to court. The Bordeaux High Court ruled in the owner's favour on 30 June 2014 during an emergency hearing not because of the review itself, which “falls within the scope of freedom of expression” according to the judgement, but because of its title, which was considered to be defamatory.
+
+The blogger, who had no lawyer, withdrew the review on her own accord, although the court did not request her to do so. However, it can be read on tuxicoman's blog here or as a cached version . Reeling from the experience, “L'Irrégulière” decided not to appeal.
+
+Under the French system for emergency hearings, the court rules chiefly on the basis of whether the plaintiff suffered wrongdoing as a result of the actions of the defendant — in this case, an emergency measure was issued , but could be overturned if a full hearing is to take place. Why did the case merit an emergency hearing in the first place? Well-known lawyer and blogger Maître Eolas , who has 142,000 followers on Twitter, offered one answer:
+
+He went on to analyse the case in further detail for L'Express magazine:
+
+When other bloggers heard about the matter, they pointed out this type of legal action could overload the justice system. Lady Waterloo , for instance, wrote:
+
+Others referred to the frequent misunderstandings between tourists, restaurateurs and the Internet, like Le Parisien libéral :
+
+Can Google results be used to attack a blogger? The owner of the restaurant justified herself , saying the article was doing her business harm. “People are allowed to criticise, but there is a way of doing it, with respect, and that was not the case here. Now the court has made a decision and as far as I'm concerned, the matter is closed,” she said.
+
+In fact, the article and the controversy over the judgement still have a high position in the Google search results. SEO expert Tubbydev was amazed at the lack of knowledge of how a search engines work:
+
+While efficacitic.fr advises caution when it comes to reviews, Elisabeth Porteneuve, a self-described “Internet veteran,” anticipates that businesses may begin exploiting the so-called “ right to be forgotten “.
+
+The European Court of Justice ruled in May that individuals may request that search engines delete certain search results if they are found to be “inadequate, irrelevant or no longer relevant, or excessive in relation to the purposes for which they were processed.” Google, the plaintiff in the case before the court, has now implemented systems for reviewing and enacting requests. Modifications to search results will be implemented only within the EU.
+
+While the implications of this case regarding freedom of expression on the Internet are still a matter for debate, the publicity continues to have a detrimental effect on the restaurant. Although it is no longer readable on Culturelle, the controversial post title remains visible in Google.fr search results.
