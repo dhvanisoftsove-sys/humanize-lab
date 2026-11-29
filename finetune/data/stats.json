@@ -1,12 +1,13 @@
 {
-  "pairs_total": 6,
-  "train": 5,
+  "pairs_total": 10,
+  "train": 9,
   "val": 1,
-  "made_this_run": 6,
-  "cost_this_run_usd": 0.027,
+  "made_this_run": 4,
+  "tokens_in": 3013,
+  "tokens_out": 2410,
+  "cost_this_run_usd": 0.0,
   "models": [
-    "claude",
-    "openai"
+    "gemini"
   ],
   "system_prompt": "Rewrite the text so it reads as if a person wrote it. Keep the meaning, every fact and number, and the order of ideas. Return only the rewritten text."
 }

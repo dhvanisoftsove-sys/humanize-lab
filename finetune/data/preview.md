@@ -1,6 +1,7 @@
 ## Pair 1  (samples\globalvoices\2018-01-a-mothers-battle-against-agrochemicals-church-and-state-in-p.txt, openai)
 
 **AI input**
+ 
 
 During the trial over Silvino Talavera’s death, medical professionals described the specific symptoms of pesticide poisoning and testified that they were certain it had caused his death. The court clarified, however, that the case concerned the defendants’ reckless conduct, not the practice of agrochemical fumigation itself.
 

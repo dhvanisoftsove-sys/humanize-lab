@@ -1,0 +1,27 @@
+The website datosperu.org , which publishes information about people and businesses, was fined with S/.228,000.00 (approximately US $78,620.00) for breaking the law of personal data protection, or Law 29733 , created in Perú in 2011.
+
+Datosperu.org has different sources of information, most commonly public entities such as the Perú-based SUNAT , as well as legal regulations that are published daily at the official newspaper El Peruano . These sources generate income from the owners of the website through Google Adsense and other services.
+
+The penalty was issued by the National Authority of Personal Information Protection (APDP) due to complaints against the site for publishing information that affects the applicants. The website has documents of sanctions of these two people, but not the documents that cancel those administrative acts which obviously cause trouble for these users.
+
+One of the points of the specific penalty (Page 6) is that “the published resolution is still hosted on the website ‘http://www.datosperu.org/'—according to the claims of Internet users—without previously making their personal data anonymous, which constitutes an infringement of the fundamental right to protection of personal data.”
+
+On the website Iriarte y Asociados, laywer Cinthya Téllez analyzes :
+
+Although the APDP could not find the website responsible because the address does not belong to them and there is no corporate owner of datosperu.org, the business responded after the penalty was imposed and it argues, among other things, that in the sanction against them there is “abuse of power” from the State or a public employee. It also indicates that publishing public information is not a crime. Nevertheless, it will delete that information and probably close the site. This generated a debate about datosperu's refusal to address the complaints at the time, and the validity of some of the arguments made by the APDP in applying the fine.
+
+The discussion about datosperu.org in the Peruvian blogosphere is not new; in March of 2012, some entities from civil society were alerted by the site's lack of transparency, demanded to know from the APDP the name of the domain owner or those responsible for the site, because a list from an American official website stated that they were a “Peruvian government initiative to promote open data from public administration”, which was obviously wrong. It is worth mentioning that the claim had a negative response because it did not contain “important data within the jurisdiction of the National Authority for the Protection of Personal Data”.
+
+Arturo Díaz commented in a personal way on his blog:
+
+In 2012, the lawyer Miguel Morachimo gave some legals clarifications about the privacy of some published data. He thought that:
+
+Additionally, the engineer Dámaso Fonseca talked this year in his blog about the anonymity of the site datosperu.org, through  dissection and data tracking which could reveal those responsible. In the process, he found connections with Peruvian and Spanish sites that work or worked “publishing information related to personal data and obtaining profits from the visits of Google AdSense”, being that some of these Spanish sites were also sanctioned for various reasons.
+
+As regards this last penalty, Miguel Morachimo wrote again about emphasizing if the APDP's resolution was really appropriate now, since the APDP determines that the legal standards reported in El Peruano can only be published after being anonymized.
+
+In another article he comments , referring to datosperu.org, that “it is still disappointing that a project that promotes transparency is so little transparency regarding its administration,” concluding:
+
+Finally, we talked with Casas, Director of Suma Ciudadana , an organization that in 2012 claimed to know the names of the administrators, and he said this:
+
+The site datosperu.org is no longer providing access to data and instead, it shows a farewell message.

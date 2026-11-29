@@ -1,4 +1,6 @@
-"""One call_llm() for Claude and OpenAI, with token and cost tracking."""
+
+"""Gemini-only LLM client with token and cost tracking."""
+
 from __future__ import annotations
 
 import threading
@@ -15,32 +17,68 @@ class Usage:
     tokens_out: int = 0
     cost: float = 0.0
     by_model: dict = field(default_factory=dict)
-    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
+    _lock: threading.Lock = field(
+        default_factory=threading.Lock,
+        repr=False,
+    )
 
-    def add(self, model: str, tin: int, tout: int, price: tuple[float, float]) -> None:
-        c = tin / 1e6 * price[0] + tout / 1e6 * price[1]
+    def add(
+        self,
+        model: str,
+        tin: int,
+        tout: int,
+        price: tuple[float, float],
+    ) -> None:
+        cost = tin / 1e6 * price[0] + tout / 1e6 * price[1]
+
         with self._lock:
             self.calls += 1
             self.tokens_in += tin
             self.tokens_out += tout
-            self.cost += c
-            m = self.by_model.setdefault(model, {"calls": 0, "in": 0, "out": 0, "cost": 0.0})
-            m["calls"] += 1
-            m["in"] += tin
-            m["out"] += tout
-            m["cost"] += c
+            self.cost += cost
+
+            stats = self.by_model.setdefault(
+                model,
+                {
+                    "calls": 0,
+                    "in": 0,
+                    "out": 0,
+                    "cost": 0.0,
+                },
+            )
+
+            stats["calls"] += 1
+            stats["in"] += tin
+            stats["out"] += tout
+            stats["cost"] += cost
 
 
 def _retry(fn, tries: int = 4):
     delay = 2.0
-    for i in range(tries):
+
+    for attempt in range(tries):
         try:
             return fn()
-        except Exception as e:  # rate limits / transient errors
-            msg = str(e).lower()
-            transient = any(k in msg for k in ("rate", "overloaded", "529", "429", "timeout", "503", "502"))
-            if i == tries - 1 or not transient:
+
+        except Exception as exc:
+            message = str(exc).lower()
+
+            transient = any(
+                marker in message
+                for marker in (
+                    "rate",
+                    "overloaded",
+                    "429",
+                    "timeout",
+                    "503",
+                    "502",
+                    "resource_exhausted",
+                )
+            )
+
+            if attempt == tries - 1 or not transient:
                 raise
+
             time.sleep(delay)
             delay *= 2
 
@@ -48,81 +86,93 @@ def _retry(fn, tries: int = 4):
 _clients: dict = {}
 
 
-def _openai(system: str, user: str, model: str, temperature: float, max_tokens: int):
-    from openai import OpenAI
+def _gemini(
+    system: str,
+    user: str,
+    model: str,
+    temperature: float,
+    max_tokens: int,
+):
+    from google import genai
+    from google.genai import types
 
-    if not config.OPENAI_API_KEY:
-        raise RuntimeError("OPENAI_API_KEY is missing in .env")
-    if "openai" not in _clients:
-        _clients["openai"] = OpenAI(api_key=config.OPENAI_API_KEY)
-    client = _clients["openai"]
-    msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    if not config.GEMINI_API_KEY:
+        raise RuntimeError("GEMINI_API_KEY is missing in .env")
 
-    opts = {"temperature": temperature}
-    if config.OPENAI_REASONING_EFFORT:
-        opts["reasoning_effort"] = config.OPENAI_REASONING_EFFORT
+    if "gemini" not in _clients:
+        _clients["gemini"] = genai.Client(
+            api_key=config.GEMINI_API_KEY
+        )
+
+    client = _clients["gemini"]
 
     def go():
-        kwargs = dict(model=model, messages=msgs,
-                      max_completion_tokens=max_tokens + config.OPENAI_REASONING_HEADROOM, **opts)
-        return client.chat.completions.create(**kwargs)
+        return client.models.generate_content(
+            model=model,
+            contents=user,
+            config=types.GenerateContentConfig(
+                system_instruction=system,
+                temperature=temperature,
+                max_output_tokens=max_tokens,
+            ),
+        )
 
-    resp = None
-    for _ in range(3):
-        try:
-            resp = _retry(go)
-            break
-        except Exception as e:
-            # Drop settings a model doesn't accept (e.g. temperature on reasoning models), then retry.
-            msg = str(e).lower()
-            dropped = [k for k in list(opts) if k in msg]
-            if not dropped:
-                raise
-            for k in dropped:
-                opts.pop(k)
-    if resp is None:
-        raise RuntimeError("OpenAI request failed after removing unsupported settings")
-    text = resp.choices[0].message.content or ""
-    tin = resp.usage.prompt_tokens if resp.usage else 0
-    tout = resp.usage.completion_tokens if resp.usage else 0
-    return text, tin, tout
+    response = _retry(go)
 
+    output = response.text or ""
 
-def _anthropic(system: str, user: str, model: str, temperature: float, max_tokens: int):
-    import anthropic
+    metadata = getattr(response, "usage_metadata", None)
 
-    if not config.ANTHROPIC_API_KEY:
-        raise RuntimeError("ANTHROPIC_API_KEY is missing in .env")
-    if "anthropic" not in _clients:
-        _clients["anthropic"] = anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY)
-    client = _clients["anthropic"]
+    tokens_in = getattr(
+        metadata,
+        "prompt_token_count",
+        0,
+    ) or 0
 
-    def go(with_temp: bool = True):
-        kwargs = dict(model=model, max_tokens=max_tokens, system=system,
-                      messages=[{"role": "user", "content": user}])
-        if with_temp:
-            kwargs["temperature"] = min(temperature, 1.0)
-        return client.messages.create(**kwargs)
+    tokens_out = getattr(
+        metadata,
+        "candidates_token_count",
+        0,
+    ) or 0
 
-    try:
-        resp = _retry(go)
-    except Exception as e:
-        if "temperature" in str(e).lower():
-            resp = _retry(lambda: go(False))
-        else:
-            raise
-    text = "".join(getattr(b, "text", "") for b in resp.content)
-    return text, resp.usage.input_tokens, resp.usage.output_tokens
+    return output, tokens_in, tokens_out
 
 
-def call_llm(name: str, system: str, user: str, *, temperature: float = 0.7, max_tokens: int = 4000,
-             usage: Usage | None = None) -> str:
-    """name: a key of config.MODELS ('claude', 'openai', 'claude_fast', 'openai_fast')."""
-    m = config.MODELS[name]
-    if not m["model"]:
-        raise RuntimeError(f"No model id set for {m['label']}. Check .env (OPENAI_MODEL / CLAUDE_MODEL).")
-    fn = _anthropic if m["provider"] == "anthropic" else _openai
-    text, tin, tout = fn(system, user, m["model"], temperature, max_tokens)
+def call_llm(
+    name: str,
+    system: str,
+    user: str,
+    *,
+    temperature: float = 0.7,
+    max_tokens: int = 4000,
+    usage: Usage | None = None,
+) -> str:
+    """Generate text using a configured Gemini model."""
+
+    if name not in config.MODELS:
+        raise ValueError(f"Unknown model: {name}")
+
+    model_config = config.MODELS[name]
+
+    if not config.ready(name):
+        raise RuntimeError(
+            "Gemini is not configured. Check GEMINI_API_KEY and GEMINI_MODEL in .env"
+        )
+
+    output, tokens_in, tokens_out = _gemini(
+        system=system,
+        user=user,
+        model=model_config["model"],
+        temperature=temperature,
+        max_tokens=max_tokens,
+    )
+
     if usage is not None:
-        usage.add(m["model"], tin, tout, m["price"])
-    return text.strip()
+        usage.add(
+            model_config["model"],
+            tokens_in,
+            tokens_out,
+            model_config["price"],
+        )
+
+    return output.strip()

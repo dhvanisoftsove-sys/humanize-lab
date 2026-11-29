@@ -1,0 +1,37 @@
+Below is an edited version “Fact checking the hype around mesh networks and FireChat“ by Jason Li, originally published on the blog 88 Bar and republished here as part of a content-sharing agreement.
+
+Being based in Hong Kong, my tech friends and I still occasionally get asked, “So what’s the deal with FireChat?” In case you missed it, FireChat, a smartphone chat app with basic mesh support, made headlines during the recent Occupy Hong Kong protests demanding citizen nomination of the candidates for the city's top leader. Protesters on the ground here turned to it in late September when rumors began to circulate that the government would shut down the Internet. It never did, but plenty of people, myself included, downloaded FireChat anyway.
+
+Hearing about this, many publications then used FireChat to tell a techno-utopian story about the future of mesh networking. Yet in the same stories, many publications pointed to faulty evidence of, or simply speculated about, people using its mesh features. The sole exception seems to be TechPresident’s Rebecca Chao , who actually found real evidence of its use). As the hype has subsided, we at 88 Bar have decided that it’s a good time to review the facts and figures around FireChat.
+
+The app wasn't designed to be a protest tool.
+
+The full quote that FireChat gave Wired last June is:
+
+That is, of course, months before they went on the speaking circuit to market its use during the recent Hong Kong protests.
+
+The University of Toronto’s Citizen Lab ran a full, tech analysis and concluded :
+
+Sign up figures for FireChat in Hong Kong during the protests range from 100,000 to 500,000 . Assuming only a small number of “troll” accounts and that not every protester would have downloaded the app, this would imply that there were at least 100,000 to 500,000 people who downloaded it to support the protest. (Estimates say roughly 200,000 people took part in the Hong Kong protests at its peak.)
+
+And according to FireChat’s Twitter account, people are still using it: their stats show 208,000 chat sessions on December 16, 2014 .
+
+Not only are messages unencrypted, but it encourages the use of real names. From Global Voices : “Once installed, the app requires the user to sign up with her real name (which will be pre-filled with the name she eventually configures on her iOS or Android phone), a username and an email address.”
+
+This is especially troubling because police have arrested at least two people in Hong Kong who posted protest-related messages online. See Quartz’s “ Police are using Hong Kong’s computer crime law to crack down on pro-democracy organizers .”
+
+Of the dozens of articles published on FireChat during Occupy Hong Kong, I only found one report that found evidence of mesh network usage. From Rebecca Chao on TechPresident :
+
+The other reports sadly only pointed to evidence of use of its Internet (not mesh) chatrooms:
+
+- In a Wall Street Journal video cited in The Atlantic, The Verge , and TechCrunch , a Hong Kong student protester who shows off FireChat only uses its Internet-enabled chatrooms, not its mesh network chatrooms.
+- When FireChat talks about its explosion of 2 million chatrooms created , they are referring to Internet chatrooms. As Forbes’ Parmy Olson says, “Once a FireChat user goes off the grid like this, San Francisco-based Open Garden can’t track them anymore. That’s why they have no idea how many people are actually using its off-the-grid feature.”
+- In another Wall Street Journal video , the reporter and FireChat CEO are testing the mesh network function in the middle of the protests. It’s clear they are the only two chatting on the mesh network channel. My own experiments with my friend in the middle of the protest fared similarly.
+
+As Nathan Freitas and Oiwan Lam write in Global Voices , “FireChat is not a messaging app. FireChat is a chatroom, a platform to send insecure and public messages to people over the Internet or within your geographical vicinity.” As such it is not a replacement for Facebook Messenger, WhatsApp, Line or WeChat.
+
+For an idea of what it looks like in action, here's a 12-second clip of FireChat (as of 11 a.m., January 12, 2015). The picture is shrunk in order to conceal usernames and locations:
+
+During the Hong Kong protests, everyone I spoke to said that Facebook and WhatsApp were by far the most commonly used communication tools. This isn’t to say FireChat wasn’t used, but it’s good to put its popularity into perspective.
+
+Nellie Bowles writes in Recode that “during the recent enormous pro-democracy protests in Hong Kong, the city’s cellular networks got so jammed they collapsed.” I have seen no reports to that effect (congestion yes, collapse no). As one protester stated in TechPresident , “I found that my LTE [4G] connection was pretty solid in most cases, even with tens of thousands of protesters around me.”
